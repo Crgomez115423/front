@@ -1,0 +1,72 @@
+<div class="dashboard-container">
+
+  <header class="header">
+    <h1>TutorConnect</h1>
+    <p>Gestión de Tutorías Académicas</p>
+  </header>
+
+  <section class="welcome-card">
+
+    <h2>Bienvenido {{studentName}}</h2>
+
+    <p>
+      Administra tus tutorías de forma rápida y sencilla.
+    </p>
+
+  </section>
+
+  <section class="cards">
+
+    <div class="card">
+      <h3>Próxima Tutoría</h3>
+
+      <p>
+        <strong>Tutor:</strong>
+        {{nextTutorial.tutor}}
+      </p>
+
+      <p>
+        <strong>Materia:</strong>
+        {{nextTutorial.subject}}
+      </p>
+
+      <p>
+        <strong>Fecha:</strong>
+        {{nextTutorial.date}}
+      </p>
+
+      <p>
+        <strong>Hora:</strong>
+        {{nextTutorial.hour}}
+      </p>
+    </div>
+
+    <div class="card">
+      <h3>Tutorías Activas</h3>
+      <h2>3</h2>
+    </div>
+
+    <div class="card">
+      <h3>Historial</h3>
+      <h2>12</h2>
+    </div>
+
+  </section>
+
+  <section class="actions">
+
+    <button>
+      Reservar Tutoría
+    </button>
+
+    <button>
+      Ver Historial
+    </button>
+
+    <button>
+      Mi Perfil
+    </button>
+
+  </section>
+
+</div>
