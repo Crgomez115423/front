@@ -1,1 +1,166 @@
-<p>booking works!</p>
+<div class="min-h-screen bg-slate-100 p-8">
+
+  <h1 class="text-4xl font-bold text-blue-600 mb-8">
+
+
+
+  </h1>
+
+  <!-- Paso 1 -->
+
+  @if(currentStep === 1){
+
+  <section>
+
+    <h2
+      class="text-2xl font-semibold mb-6"
+    >
+      Selecciona un Tutor
+    </h2>
+
+    <div
+      class="grid md:grid-cols-3 gap-6"
+    >
+
+      @for(tutor of tutors; track tutor.id){
+
+      <div
+        class="
+        bg-white
+        rounded-xl
+        shadow-md
+        p-6
+        cursor-pointer
+        hover:bg-blue-50
+        "
+        (click)="selectTutor(tutor)"
+      >
+
+        <h3 class="font-bold">
+          {{tutor.name}}
+        </h3>
+
+        <p>
+          {{tutor.specialty}}
+        </p>
+
+      </div>
+
+      }
+
+    </div>
+
+  </section>
+
+  }
+
+  <!-- Paso 2 -->
+
+  @if(currentStep === 2){
+
+  <section
+    class="
+    bg-white
+    p-6
+    rounded-xl
+    shadow-md
+    "
+  >
+
+    <h2
+      class="text-2xl mb-4"
+    >
+      Selecciona una Fecha
+    </h2>
+
+    <input
+      type="date"
+      [(ngModel)]="selectedDate"
+      class="
+      border
+      p-3
+      rounded-lg
+      "
+    >
+
+    <div class="mt-4">
+
+      <button
+        (click)="confirmDate()"
+        class="
+        bg-blue-600
+        text-white
+        px-5
+        py-2
+        rounded-lg
+        "
+      >
+        Continuar
+      </button>
+
+    </div>
+
+  </section>
+
+  }
+
+  <!-- Paso 3 -->
+
+  @if(currentStep === 3){
+
+  <section
+    class="
+    bg-white
+    p-6
+    rounded-xl
+    shadow-md
+    "
+  >
+
+    <h2
+      class="
+      text-2xl
+      mb-4
+      "
+    >
+      Confirmación
+    </h2>
+
+    <p>
+
+      Tutor seleccionado:
+
+      <strong>
+        {{selectedTutor.name}}
+      </strong>
+
+    </p>
+
+    <p>
+
+      Fecha:
+
+      <strong>
+        {{selectedDate}}
+      </strong>
+
+    </p>
+
+    <button
+      class="
+      mt-4
+      bg-green-600
+      text-white
+      px-5
+      py-2
+      rounded-lg
+      "
+    >
+      Confirmar Reserva
+    </button>
+
+  </section>
+
+  }
+
+</div>
