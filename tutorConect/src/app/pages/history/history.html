@@ -1,1 +1,162 @@
-<p>history works!</p>
+<div class="min-h-screen bg-slate-100 p-8">
+
+  <!-- Header -->
+
+  <div class="mb-8">
+
+    <h1 class="text-4xl font-bold text-blue-600">
+      Historial de Tutorías
+    </h1>
+
+    <p class="text-slate-500 mt-2">
+      Consulta todas las tutorías realizadas y programadas.
+    </p>
+
+  </div>
+
+  <!-- Estado vacío -->
+
+  @if(reservations.length === 0){
+
+  <div
+    class="
+    bg-white
+    rounded-3xl
+    shadow-md
+    p-10
+    text-center
+    "
+  >
+
+    <div class="text-7xl mb-4">
+      📚
+    </div>
+
+    <h2 class="text-2xl font-semibold text-slate-700">
+      No existen tutorías registradas
+    </h2>
+
+    <p class="text-slate-500 mt-3">
+      Cuando reserves una tutoría aparecerá en este historial.
+    </p>
+
+  </div>
+
+  }
+
+  <!-- Lista -->
+
+  @for(
+  reservation of reservations;
+  track reservation.id
+  ){
+
+  <div
+    class="
+    bg-white
+    rounded-3xl
+    shadow-md
+    p-6
+    mb-5
+    border-l-4
+    border-blue-600
+    hover:shadow-xl
+    transition-all
+    duration-300
+    "
+  >
+
+    <div
+      class="
+      flex
+      justify-between
+      items-center
+      mb-4
+      "
+    >
+
+      <div>
+
+        <h2
+          class="
+          text-xl
+          font-bold
+          text-slate-800
+          "
+        >
+          {{reservation.subject}}
+        </h2>
+
+        <p class="text-slate-500">
+          Tutoría académica
+        </p>
+
+      </div>
+
+      <span
+        class="
+        bg-green-100
+        text-green-700
+        px-4
+        py-2
+        rounded-full
+        text-sm
+        font-medium
+        "
+      >
+        {{reservation.status}}
+      </span>
+
+    </div>
+
+    <div
+      class="
+      grid
+      md:grid-cols-3
+      gap-6
+      "
+    >
+
+      <div>
+
+        <p class="text-slate-400 text-sm">
+          Tutor
+        </p>
+
+        <p class="font-semibold">
+          {{reservation.tutor}}
+        </p>
+
+      </div>
+
+      <div>
+
+        <p class="text-slate-400 text-sm">
+          Fecha
+        </p>
+
+        <p class="font-semibold">
+          {{reservation.date}}
+        </p>
+
+      </div>
+
+      <div>
+
+        <p class="text-slate-400 text-sm">
+          Estado
+        </p>
+
+        <p class="font-semibold text-green-600">
+          {{reservation.status}}
+        </p>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  }
+
+</div>

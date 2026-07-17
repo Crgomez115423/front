@@ -74,5 +74,8 @@ export class Dashboard implements OnInit {
 
   }
 
+  goToHistory() {
+    this.router.navigate(['/history']);
+  }
 }
 

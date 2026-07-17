@@ -1,12 +1,59 @@
 import { Injectable } from '@angular/core';
-import { Observable, of } from 'rxjs';
+import {BehaviorSubject, Observable, of} from 'rxjs';
 
 @Injectable({
   providedIn: 'root'
 })
 export class BookingService {
 
-  getTutors(): Observable<any[]> {
+
+
+  private reservationsSubject =
+    new BehaviorSubject<any[]>([]);
+
+  reservations$ =
+    this.reservationsSubject.asObservable();
+
+  constructor() {
+
+    const stored =
+      localStorage.getItem('reservations');
+
+    if (stored) {
+      this.reservationsSubject.next(
+        JSON.parse(stored)
+      );
+    }
+
+  }
+
+  saveReservation(reservation: any) {
+
+    const current =
+      this.reservationsSubject.value;
+
+    const updated = [
+      ...current,
+      reservation
+    ];
+
+    this.reservationsSubject.next(
+      updated
+    );
+
+    localStorage.setItem(
+      'reservations',
+      JSON.stringify(updated)
+    );
+
+  }
+
+
+
+
+
+
+    getTutors(): Observable<any[]> {
 
     return of([
       {
