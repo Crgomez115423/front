@@ -23,6 +23,10 @@ export class SidebarComponent {
     this.router.navigate(['/booking']);
   }
 
+  goToTutors() {
+    this.router.navigate(['/tutors']);
+  }
+
   goToHistory() {
     this.router.navigate(['/history']);
   }
