@@ -1,5 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import {BookingService} from '../../core/services/booking';
+import { TutorService } from '../../core/services/tutor.service';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
 
@@ -28,16 +29,18 @@ export class BookingComponent implements OnInit {
 
   constructor(
     private bookingService: BookingService,
+    private tutorService: TutorService,
     private router: Router
   ) {}
 
   ngOnInit(): void {
 
-    this.bookingService
+    this.tutorService
       .getTutors()
       .subscribe((data: any[]) => {
 
-        this.tutors = data;
+        // show only available tutors when booking
+        this.tutors = (data || []).filter((t: any) => t.available !== false);
 
       });
 
